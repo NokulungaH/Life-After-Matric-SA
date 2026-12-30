@@ -71,13 +71,13 @@ test('SC-03: the Calculate button accepts any salary and percentage', async ({ p
 test('SC-04: says how much is short when deductions are more than the pay', async ({ page }) => {
   await enter(page, { gross: 10000, other: 12000 });
   await expectRand(page, '#netPay', 0);
-  await expect(page.locator('#salaryExplain')).toContainText(/2\s415[.,]00/);
+  await expect(page.locator('#salaryExplain')).toContainText(/2[\s,]415[.,]00/);
   await expect(page.locator('#salaryExplain')).toContainText('more than your pay');
 });
 
 test('SC-05: tells screen readers the new take-home pay', async ({ page }) => {
   await enter(page, { gross: 25000 });
-  await expect(page.getByRole('status')).toContainText(/take-home pay.*21\s/i);
+  await expect(page.getByRole('status')).toContainText(/take-home pay.*21[\s,]441/i);
 });
 
 for (const [field, values] of [['salary', { gross: -5000 }], ['retirement', { retirement: -5 }], ['deduction', { other: -500 }]]) {
