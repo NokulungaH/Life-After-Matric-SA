@@ -1,4 +1,4 @@
-// Checks the salary sums. Expected values were worked out by hand from the SARS table for the
+// Checks the salary sums. Expected values were worked out separately from the SARS table for the
 // 2027 tax year, not copied from the calculator:
 // https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/
 const { test } = require('node:test');
