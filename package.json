@@ -1,0 +1,14 @@
+{
+  "name": "life-after-matric-sa",
+  "private": true,
+  "description": "The site itself has no build step; these packages are only for testing.",
+  "scripts": {
+    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "@playwright/test": "1.49.1",
+    "http-server": "14.1.1"
+  }
+}
