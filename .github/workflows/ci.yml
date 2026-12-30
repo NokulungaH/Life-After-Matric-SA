@@ -26,7 +26,7 @@ jobs:
 
   e2e:
     name: Browser tests (${{ matrix.project }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # the newest Ubuntu this Playwright version can install WebKit on
     timeout-minutes: 10
     strategy:
       fail-fast: false

@@ -51,3 +51,12 @@ Educational information only. This project is not financial, tax, legal or emplo
 ## Yearly check: results page
 
 `results.html` holds dates and fees for one matric class. Each December, check the dates, re-mark fees, NSFAS details and phone numbers at the sources listed at the bottom of that page, then update "Last checked". Raise `?v=` on the CSS and JS links in every page when those files change. `assets/share.png` is the picture shown when a link is shared.
+
+## Tests
+
+The salary sums live in `salary-calc.js`. Tests run on GitHub on every push:
+
+- `tests/unit`: tax brackets, PAYE, UIF and retirement limits, with expected values worked out from the SARS table
+- `tests/e2e`: the calculator page in Chromium, Firefox, WebKit and a phone-sized screen, including accessibility checks
+
+When SARS changes the rates (usually 1 March), work out the new expected values first, then update `salary-calc.js`.
