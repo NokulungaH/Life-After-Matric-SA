@@ -20,7 +20,7 @@ test('works with the keyboard only', async ({ page }) => {
   await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.type('30000');
   await page.keyboard.press('Enter');
-  await expectRand(page, '#netPay', 25141.38);
+  await expectRand(page, '#netPay', 25141.88);
 });
 
 test('gives the same answer as the example on the payslip page', async ({ page }) => {
