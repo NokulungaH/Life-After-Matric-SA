@@ -47,3 +47,7 @@ Current salary estimator basis: **2027 tax year (1 March 2026–28 February 2027
 ## Disclaimer
 
 Educational information only. This project is not financial, tax, legal or employment advice.
+
+## Yearly check: results page
+
+`results.html` holds dates and fees for one matric class. Each December, check the dates, re-mark fees, NSFAS details and phone numbers at the sources listed at the bottom of that page, then update "Last checked". Raise `?v=` on the CSS and JS links in every page when those files change. `assets/share.png` is the picture shown when a link is shared.
