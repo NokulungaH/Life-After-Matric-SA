@@ -7,7 +7,7 @@
 <meta property="og:image" content="https://nokulungah.github.io/Life-After-Matric-SA/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=2"></head>
+<link rel="stylesheet" href="styles.css?v=3"></head>
 <body data-page="salary"><header class="site-header">
   <a class="brand" href="index.html" aria-label="Life After Matric SA home">
     <span class="brand-mark">LA</span><span>Life After Matric <b>SA</b></span>
@@ -34,16 +34,16 @@
 <section class="page-hero"><div class="breadcrumbs"><a href="index.html">Home</a><span>›</span><span>Salary & Payslips</span></div><span class="eyebrow">Your pay, explained</span><h1>Salary & Payslips</h1><p>Understand what your salary means before and after deductions, and learn how to read the document that proves what you were paid.</p></section>
 <section class="section page-content"><div class="topic-directory"><a href="payslip.html"><span>🧾</span><div><b>Read a payslip</b><small>Learn the common sections and what each line means.</small></div><i>→</i></a><a href="paye-uif.html"><span>💸</span><div><b>PAYE & UIF</b><small>Understand why these deductions appear and who they are paid to.</small></div><i>→</i></a><a href="salary-deductions.html"><span>➖</span><div><b>Deductions & benefits</b><small>Retirement, medical aid, insurance and other payroll items.</small></div><i>→</i></a><a href="overtime-bonuses.html"><span>⏱️</span><div><b>Overtime, bonuses & leave</b><small>Know what extra pay and leave-related entries can look like.</small></div><i>→</i></a><a href="salary.html#calculator"><span>🧮</span><div><b>Salary calculator</b><small>Estimate monthly take-home pay using the current calculator.</small></div><i>→</i></a></div>
 <div class="calc-wrap" id="calculator">
-  <form id="salaryForm" class="calc-card">
+  <form id="salaryForm" class="calc-card" novalidate>
     <span class="eyebrow">Quick tool</span><h3>Estimate take-home pay</h3>
-    <label>Gross monthly salary (R)<input id="grossSalary" type="number" min="0" step="100" value="20000" required></label>
-    <label>Retirement contribution (%)<input id="retirementPct" type="number" min="0" max="27.5" step="0.5" value="0"></label>
-    <label>Other monthly deductions (R)<input id="otherDeductions" type="number" min="0" step="50" value="0"></label>
+    <label>Gross monthly salary (R)<input id="grossSalary" type="number" min="0" step="any" inputmode="decimal" value="20000"></label>
+    <label>Retirement contribution (%)<input id="retirementPct" type="number" min="0" max="100" step="any" inputmode="decimal" value="0"></label>
+    <label>Other monthly deductions (R)<input id="otherDeductions" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
     <button class="btn primary" type="submit">Calculate</button>
-    <p class="fine">Nothing entered is saved. Simplified estimate for a person under 65.</p>
+    <p class="fine">Nothing entered is saved. Simplified estimate for a person under 65, without medical aid tax credits.</p>
   </form>
   <div class="result-card"><p class="mini-label">Estimated monthly take-home</p><div class="big-number" id="netPay">R0</div>
-    <div class="money-row"><span>Gross salary</span><b id="grossOut">R0</b></div><div class="money-row"><span>Estimated PAYE</span><b id="payeOut">R0</b></div><div class="money-row"><span>Employee UIF</span><b id="uifOut">R0</b></div><div class="money-row"><span>Retirement</span><b id="retirementOut">R0</b></div><div class="money-row"><span>Other deductions</span><b id="otherOut">R0</b></div><div class="explain" id="salaryExplain"></div>
+    <div class="money-row"><span>Gross salary</span><b id="grossOut">R0</b></div><div class="money-row"><span>Estimated PAYE</span><b id="payeOut">R0</b></div><div class="money-row"><span>Employee UIF</span><b id="uifOut">R0</b></div><div class="money-row"><span>Retirement</span><b id="retirementOut">R0</b></div><div class="money-row"><span>Other deductions</span><b id="otherOut">R0</b></div><div class="explain" id="salaryExplain"></div><p class="sr-only" id="salaryStatus" role="status"></p>
   </div>
 </div>
 <p class="source-note">Estimator basis: South African 2027 tax year (1 March 2026–28 February 2027). Tax brackets, rebate and UIF ceiling checked against SARS on 30 December 2026.</p></section>
@@ -52,4 +52,4 @@
   <b>Life After Matric SA</b>
   <p>Practical education for young South Africans. Information on this site is general education, not financial, legal, tax or employment advice.</p>
   <p>© <span id="year"></span> Life After Matric SA</p>
-</footer><script src="salary-calc.js?v=1"></script><script src="app.js?v=2"></script></body></html>
+</footer><script src="salary-calc.js?v=2"></script><script src="app.js?v=3"></script></body></html>

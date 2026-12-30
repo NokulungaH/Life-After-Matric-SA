@@ -52,28 +52,56 @@ function annualTax(taxable){
   return 666339+(taxable-1878600)*.45;
 }
 
-function calculateSalary(){
-  if(!$('salaryForm')) return;
-  const gross=Math.max(0,+$('grossSalary').value||0);
-  const retirementPct=Math.max(0,+$("retirementPct").value||0);
-  const other=Math.max(0,+$('otherDeductions').value||0);
-  const {retirement,paye,uif,net}=SalaryCalc.calculate({gross,retirementPct,other});
-  $('grossOut').textContent=money(gross);
-  $('payeOut').textContent=money(paye);
-  $('uifOut').textContent=money(uif);
-  $('retirementOut').textContent=money(retirement);
-  $('otherOut').textContent=money(other);
-  $('netPay').textContent=money(net);
-  const pct=gross?Math.round(net/gross*100):0;
-  $('salaryExplain').innerHTML=gross
-    ?'About <b>'+pct+'%</b> of the gross salary remains after the deductions entered here. PAYE is estimated using the 2027 tax-year brackets and the primary rebate. UIF is capped at the current R17 712 monthly earnings ceiling.'
-    :'Enter a monthly salary to see the estimate.';
+let announceTimer;
+function announce(text,when){
+  if(when==='quiet') return;
+  clearTimeout(announceTimer);
+  // Wait for a pause in typing, so a screen reader reads one result and not one per key.
+  announceTimer=setTimeout(()=>{$('salaryStatus').textContent=text},when==='now'?0:700);
+}
+
+function calculateSalary(when){
+  const fields=['grossSalary','retirementPct','otherDeductions'];
+  const [gross,retirementPct,other]=fields.map(id=>$(id).validity.badInput?NaN:Number($(id).value));
+  const bad=SalaryCalc.problem({gross,retirementPct,other});
+  const explain=$('salaryExplain');
+  fields.forEach(id=>{
+    if(bad?.field===id){$(id).setAttribute('aria-invalid','true');$(id).setAttribute('aria-describedby','salaryExplain')}
+    else{$(id).removeAttribute('aria-invalid');$(id).removeAttribute('aria-describedby')}
+  });
+  explain.classList.toggle('negative',!!bad);
+  if(bad){
+    ['grossOut','payeOut','uifOut','retirementOut','otherOut','netPay'].forEach(id=>{$(id).textContent='–'});
+    explain.textContent=bad.message;
+    announce(bad.message,when);
+    return;
+  }
+  const r=SalaryCalc.calculate({gross,retirementPct,other});
+  $('grossOut').textContent=money(r.gross);
+  $('payeOut').textContent=money(r.paye);
+  $('uifOut').textContent=money(r.uif);
+  $('retirementOut').textContent=money(r.retirement);
+  $('otherOut').textContent=money(r.other);
+  $('netPay').textContent=money(r.net);
+  if(!r.gross){
+    explain.textContent='Enter a monthly salary to see the estimate.';
+    announce(explain.textContent,when);
+    return;
+  }
+  const short=r.shortfall>.005;
+  explain.classList.toggle('negative',short);
+  let text=short
+    ?'These deductions are <b>'+money(r.shortfall)+'</b> more than your pay, so nothing would be left. Please check your entries.'
+    :'About <b>'+Math.round(r.net/r.gross*100)+'%</b> of the gross salary remains after the deductions entered here. PAYE is estimated using the 2027 tax-year brackets and the primary rebate. UIF is capped at the current R17 712 monthly earnings ceiling.';
+  if(r.retirement-r.deductible>.005) text+=' Only '+money(r.deductible)+' of your retirement contribution lowers your tax this month. The limit is 27.5% of your pay, up to R430 000 a year.';
+  explain.innerHTML=text;
+  announce(short?explain.textContent:'Estimated monthly take-home pay: '+money(r.net),when);
 }
 
 if($('salaryForm')){
-  $('salaryForm').addEventListener('submit',e=>{e.preventDefault();calculateSalary()});
-  ['grossSalary','retirementPct','otherDeductions'].forEach(id=>$(id)?.addEventListener('input',calculateSalary));
-  calculateSalary();
+  $('salaryForm').addEventListener('submit',e=>{e.preventDefault();calculateSalary("now")});
+  ['grossSalary','retirementPct','otherDeductions'].forEach(id=>$(id)?.addEventListener("input",()=>calculateSalary()));
+  calculateSalary("quiet");
 }
 const workPageMap={jobs:'jobs.html',cv:'cv.html',applications:'applications.html',interviews:'interviews.html',contracts:'contracts.html','job-scams':'job-scams.html','first-job':'first-job.html'};
 if(workPageMap[page]){
